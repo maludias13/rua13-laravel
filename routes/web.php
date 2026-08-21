@@ -7,7 +7,11 @@ use App\Http\Controllers\landingpageController;
 use App\Http\Controllers\ProductManagementController;
 use App\Http\Controllers\SaleController;
 use App\Http\Controllers\AdminEmailController;
+use App\Http\Controllers\UserManagementController;
 
+Route::middleware('auth')->group(function () {
+    Route::resource('usuarios', UserManagementController::class)->parameters(['usuarios' => 'user']);
+});
 Route::get('/vendas/exportar', [SaleController::class, 'export'])->name('vendas.export');
 Route::get('/admin/email', [AdminEmailController::class, 'create'])->name('admin.email.create');
 Route::post('/admin/email', [AdminEmailController::class, 'send'])->name('admin.email.send');
