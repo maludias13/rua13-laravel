@@ -7,30 +7,25 @@
     <title>Gerenciamento de Usuarios</title>
 </head>
 <body class="v">
-    <div class="topo">
-        <button><img src="{{ asset('media/list.svg')}}" alt="filtro"></button>
+    <div class="geren-prod-container">
+    <div class="topo-g">
+        <div class="texto-g">
+                <h1><img src="" alt="">Gerenciamento de Usuários</h1>
+                <p>Gerencie os usuários colaboradores da plataforma</p> 
+        </div>
         <div class="admin">
             <img src="{{ asset('media/peoplebranca.svg')}}" alt="pessoa">
             <p>Administrador</p>
         </div>
-    </div>
-    <div class="vendas-container">
-        <div class="titulo-vendas">
-        <h1>Gerenciamento de Usuarios</h1>
-        <p>Gerencie os usuarios cadastrados na plataforma.</p>
-        </div>
-    <div class="botoes-vendas">
-        <div class="botoes-inputv">
-        <form method="GET" action="{{ route('usuarios.index') }}" class="botoes-inputv">
-            <input type="text" name="search" placeholder="Busca por nome ou categoria" value="{{ request('search') }}">
-            <input type="date" name="data_inicial" value="{{ request('data_inicial') }}">
-            <input type="date" name="data_final" value="{{ request('data_final') }}">
-            <a href="{{ route('vendas.export', request()->query()) }}"><img src="{{ asset('media/Phone.svg') }}" alt="">Exportar</a>
+</div>
+    <div class="busca-prod">
+        <form method="GET" action="{{ route('usuarios.index') }}">
+            <input type="text" name="search" placeholder="Buscar por nome ou email" value="{{ request('search') }}">
         </form>
-        </div>  
+        <a href="{{ route('usuarios.create')}}"><button type="button"> + Novo Usuario</button></a>
     </div>
     <div class="tabela-v">
-        <table class="tabela-vendas">
+        <table class="tabela-usuarios">
         <thead>
                 <tr>
                     <th>ID</th>
@@ -38,40 +33,42 @@
                     <th>EMAIL</th>
                     <th>DATA DE NASCIMENTO</th>
                     <th>CPF</th>
+                    <th>TELEFONE</th>
                     <th>AÇÕES</th>
                 </tr>
             </thead>
             <tbody>
-                @forelse ($sales as $sale)
+                @forelse ($users as $user)
                     <tr>
-                        <td>#{{ $sale->id }}</td>
-                            <td class="nomevenda">
-                            @if ($sale->product)
-                                <img src="{{ asset('media/' . $sale->product->photo) }}" alt="{{ $sale->product->name }}" width="30">
-                                {{ $sale->product->name }}
-                            @else
-                                Produto removido
+                        <td>{{ $user->id }}</td>
+                        <td class="nomevenda">
+                            @if ($user->photo)
+                                <img src="{{ asset('storage/profile-photos/' . $user->photo) }}" alt="{{ $user->name }}" width="30">
                             @endif
+                            {{ $user->name }}
                         </td>
-                        <td>{{ $sale->buyer->name ?? '-' }}</td>
-                        <td>{{ $sale->created_at->format('d/m/Y') }}</td>
-                        <td>{{ format_price($sale->total_price) }}</td>
+                        <td>{{ $user->email }}</td>
+                        <td>{{ $user->birth_date ? \Carbon\Carbon::parse($user->birth_date)->format('d/m/Y') : '-' }}</td>
+                        <td>{{ $user->cpf ? format_cpf($user->cpf) : '-' }}</td>
+                        <td>{{ $user->phone ? format_phone($user->phone) : '-'}}</td>
                         <td>
-                            @if ($sale->product)
-                                <a href="{{ route('produto.show', $sale->product->id) }}">Ver Produto</a>
-                            @endif
+                            <a href="{{ route('usuarios.edit', $user->id) }}">Editar</a>
+                                <form method="POST" action="{{ route('usuarios.destroy', $user->id) }}" style="display: inline;">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" onclick="return confirm('Tem certeza que deseja excluir este usuário?')">Excluir</button>
+                                </form>
                             </td>
-                    </tr>
-                @empty
-                    <tr>
-                        <td colspan="6">Nenhuma venda encontrada.</td>
-                    </tr>
-                @endforelse
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="6">Nenhum usuário encontrado.</td>
+                        </tr>
+                    @endforelse
             </tbody>
     </table>
     <div class="paginacao">
-    {{ $sales->appends(request()->query())->links() }}
-    </div>
+            {{ $users->links() }}  
     </div>
 </body>
 </html>

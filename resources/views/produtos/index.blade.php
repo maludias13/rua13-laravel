@@ -32,7 +32,6 @@
 
                 </form>
                 <a href="{{ route('produtos.create')}}"><button type="button"> + Novo Produto</button></a>
-
             </div>
             
                 <div class="tabela-v">

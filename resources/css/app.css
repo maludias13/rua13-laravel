@@ -727,3 +727,27 @@ html, body {
     color: #48217B;
 
 }
+
+.tabela-usuarios td,
+.tabela-usuarios th {
+    padding: 1.15rem;
+    text-align: left;
+    vertical-align: middle;
+}
+.tabela-usuarios th:nth-child(1) { width: 12%; }
+.tabela-usuarios th:nth-child(2) { width: 16%; }
+.tabela-usuarios th:nth-child(3) { width: 16%; }
+.tabela-usuarios th:nth-child(4) { width: 16%; }
+.tabela-usuarios th:nth-child(5) { width: 13%; }
+.tabela-usuarios th:nth-child(6) { width: 14%; }
+.tabela-usuarios th:nth-child(6) { width: 13%; }
+
+
+.tabela-usuarios {
+    width: 100%;
+    border-collapse: collapse;
+    padding-left: 2rem;
+}
+.tabela-usuarios thead{
+    background-color: #22242B;
+}
