@@ -9,13 +9,22 @@ class UserManagementController extends Controller
     /**
      * Display a listing of the resource.
      */
-   public function index()
+   public function index(Request $request)
     {
         if (! auth()->user()->is_admin) {
             abort(403, 'Apenas administradores podem acessar esta página.');
         }
+        $search = $request->query('search');
 
-        $users = User::latest()->paginate(10);
+        $users = User::query()
+            ->when($search, function ($query) use ($search) {
+                $query->where(function ($q) use ($search) {
+                    $q->where('name', 'like', "%{$search}%")
+                        ->orWhere('email', 'like', "%{$search}%");
+            });
+        })
+        ->latest()
+        ->paginate(5);
 
         return view('usuarios.index', ['users' => $users]);
     }
