@@ -18,7 +18,7 @@
             <p>Administrador</p>
         </div>
 </div>
-    <div class="busca-prod">
+    <div class="busca-user">
         <form method="GET" action="{{ route('usuarios.index') }}">
             <input type="text" name="search" placeholder="Buscar por nome ou email" value="{{ request('search') }}">
         </form>

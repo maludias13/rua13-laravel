@@ -751,3 +751,23 @@ html, body {
 .tabela-usuarios thead{
     background-color: #22242B;
 }
+.busca-user{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 1rem;
+}
+.busca-user input, select{
+    width: 450px;
+    border: 1px solid #737991;
+    border-radius: 5px;
+    font-family: 'Roboto Regular';
+    background-color: #1B1B1F;
+}
+.busca-user button{
+    background-color: #48217B;
+    color: #fff;
+    font-family: 'Roboto Regular';
+    padding: 0.5rem;
+    border-radius: 5px;
+}
