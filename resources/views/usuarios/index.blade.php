@@ -20,7 +20,10 @@
 </div>
     <div class="busca-user">
         <form method="GET" action="{{ route('usuarios.index') }}">
+            <div class="campo-busca">
+                <img src="{{ asset('media/Searchgray.svg') }}" alt="filtro-de-busca" class="lupa-busca">
             <input type="text" name="search" placeholder="Buscar por nome ou email" value="{{ request('search') }}">
+            </div>
         </form>
         <a href="{{ route('usuarios.create')}}"><button type="button"> + Novo Usuario</button></a>
     </div>
