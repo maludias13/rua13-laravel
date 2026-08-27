@@ -11,7 +11,20 @@ class AddressController extends Controller
         $user = $request->user();
         $user->load('addresses');
 
-        return view('addresses.index', ['user' => $user]);
+        $addressesJson = $user->addresses->map(fn ($a) => [
+            'cep' => $a->cep,
+            'street' => $a->street,
+            'number' => $a->number,
+            'neighborhood' => $a->neighborhood,
+            'city' => $a->city,
+            'state' => $a->state,
+            'complement' => $a->complement,
+        ])->values()->toJson();
+
+        return view('addresses.index', [
+            'user' => $user,
+            'addressesJson' => $addressesJson,
+        ]);
     }
 
     public function update(Request $request)
@@ -26,6 +39,6 @@ class AddressController extends Controller
             }
         }
 
-        return redirect()->route('profile.show')->with('status', 'Endereços atualizados com sucesso!');
+        return redirect()->route('profile.perfil')->with('status', 'Endereços atualizados com sucesso!');
     }
 }

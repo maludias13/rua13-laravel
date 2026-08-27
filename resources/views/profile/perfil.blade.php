@@ -43,9 +43,8 @@
 
         <div class="enderecos-perfil">
             <div class="titulo-endereco">
-                 <h3>Endereços</h3>
-                 <a href="#"><button>Gerenciar</button></a>
-            </div>
+                <h3>Endereços</h3>
+                <a href="{{ route('addresses.index') }}"><button>Gerenciar</button></a>            </div>
             <div class="ctd-endereco">
                 @forelse ($user->addresses as $address)
                     <p>{{ $address->label ?? 'Endereço' }}: {{ $address->street }}, {{ $address->number }} - {{ $address->neighborhood }}, {{ $address->city }}/{{ $address->state }}</p>
