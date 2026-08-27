@@ -66,9 +66,10 @@ class ProfileController extends Controller
     }
     public function show(Request $request): View
     {
-    return view('profile.perfil', [
-        'user' => $request->user(),
-    ]);
+        $user = $request->user();
+        $user->load('addresses');
+
+        return view('profile.perfil', ['user' => $user]);
     }
 
     public function confirmDelete(Request $request): View

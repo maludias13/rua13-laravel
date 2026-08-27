@@ -3,101 +3,52 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @vite(['resources/css/addresses.css', 'resources/js/app.js'])
     <title>Meus Endereços - Rua 13</title>
 </head>
 <body>
     <x-navbar variant="preta" />
 
-    <div class="enderecos-gerenciar" x-data="enderecoForm()">
-        <h1>Meus Endereços</h1>
-
-        <form method="POST" action="{{ route('addresses.update') }}" @submit="prepararEnderecos">
-            @csrf
-
-            <template x-for="(endereco, index) in enderecos" :key="index">
-                <div class="bloco-endereco">
-                    <label>CEP</label>
-                    <input type="text" x-model="endereco.cep" @blur="buscarCep(index)">
-
-                    <label>Rua</label>
-                    <input type="text" x-model="endereco.street">
-
-                    <label>Número</label>
-                    <input type="text" x-model="endereco.number">
-
-                    <label>Bairro</label>
-                    <input type="text" x-model="endereco.neighborhood">
-
-                    <label>Cidade</label>
-                    <input type="text" x-model="endereco.city">
-
-                    <label>Estado</label>
-                    <input type="text" x-model="endereco.state">
-
-                    <label>Complemento</label>
-                    <input type="text" x-model="endereco.complement">
-
-                    <button type="button" @click="removerEndereco(index)">Remover</button>
-                </div>
-            </template>
-
-            <button type="button" @click="adicionarEndereco">+ Adicionar Endereço</button>
-
-            <div id="enderecos-hidden"></div>
-
-            <div class="botoes-endereco">
-                <a href="{{ route('profile.perfil') }}"><button type="button">Cancelar</button></a>
-                <button type="submit">Salvar</button>
+    <div class="enderecos-container">
+        <div class="topo-enderecos">
+            <div>
+                <h1>Meus Endereços</h1>
+                <p>Gerencie seus endereços de entrega e cobrança.</p>
             </div>
-        </form>
+            <a href="{{ route('addresses.create') }}"><button type="button">+ Adicionar endereço</button></a>
+        </div>
+
+        @if (session('status'))
+            <p class="mensagem-sucesso">{{ session('status') }}</p>
+        @endif
+
+        <h3>Endereços cadastrados</h3>
+
+        @forelse ($addresses as $address)
+            <div class="card-endereco {{ $address->is_default ? 'padrao' : '' }}">
+                @if ($address->is_default)
+                    <span class="tag-padrao">Padrão</span>
+                @endif
+
+                <p class="label-endereco">{{ $address->label ?? 'Endereço' }}</p>
+                <p>{{ $address->street }}, {{ $address->number }}</p>
+                <p>{{ $address->neighborhood }} - {{ $address->city }}, {{ $address->state }}</p>
+                <p>CEP: {{ $address->cep }}</p>
+
+                <div class="acoes-endereco">
+                    <a href="{{ route('addresses.edit', $address->id) }}"><button type="button">Editar</button></a>
+                    <form method="POST" action="{{ route('addresses.destroy', $address->id) }}" style="display: inline;">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit" onclick="return confirm('Tem certeza que deseja excluir este endereço?')">Excluir</button>
+                    </form>
+                </div>
+            </div>
+        @empty
+            <p>Nenhum endereço cadastrado.</p>
+        @endforelse
     </div>
 
-
-    <script>
-        function enderecoForm() {
-            return {
-                enderecos:  {!! $addressesJson !!},
-
-                adicionarEndereco() {
-                    this.enderecos.push({ cep: '', street: '', number: '', neighborhood: '', city: '', state: '', complement: '' });
-                },
-
-                removerEndereco(index) {
-                    this.enderecos.splice(index, 1);
-                },
-
-                async buscarCep(index) {
-                    const cep = this.enderecos[index].cep.replace(/\D/g, '');
-                    if (cep.length !== 8) return;
-
-                    const response = await fetch(`/api/cep/${cep}`);
-                    const data = await response.json();
-
-                    if (!data.erro) {
-                        this.enderecos[index].street = data.logradouro;
-                        this.enderecos[index].neighborhood = data.bairro;
-                        this.enderecos[index].city = data.localidade;
-                        this.enderecos[index].state = data.uf;
-                    }
-                },
-
-                prepararEnderecos() {
-                    const container = document.getElementById('enderecos-hidden');
-                    container.innerHTML = '';
-
-                    this.enderecos.forEach((endereco, index) => {
-                        Object.keys(endereco).forEach((campo) => {
-                            const input = document.createElement('input');
-                            input.type = 'hidden';
-                            input.name = `addresses[${index}][${campo}]`;
-                            input.value = endereco[campo];
-                            container.appendChild(input);
-                        });
-                    });
-                },
-            };
-        }
-    </script>
+    <x-footer />
 </body>
 </html>

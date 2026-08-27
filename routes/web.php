@@ -12,7 +12,11 @@ use App\Http\Controllers\AddressController;
 
 Route::middleware('auth')->group(function () {
     Route::get('/enderecos', [AddressController::class, 'index'])->name('addresses.index');
-    Route::post('/enderecos', [AddressController::class, 'update'])->name('addresses.update');
+    Route::get('/enderecos/criar', [AddressController::class, 'create'])->name('addresses.create');
+    Route::post('/enderecos', [AddressController::class, 'store'])->name('addresses.store');
+    Route::get('/enderecos/{address}/editar', [AddressController::class, 'edit'])->name('addresses.edit');
+    Route::put('/enderecos/{address}', [AddressController::class, 'update'])->name('addresses.update');
+    Route::delete('/enderecos/{address}', [AddressController::class, 'destroy'])->name('addresses.destroy');
 });
 Route::middleware('auth')->group(function () {
     Route::resource('usuarios', UserManagementController::class)->parameters(['usuarios.index' => 'user']);

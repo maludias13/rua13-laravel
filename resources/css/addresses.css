@@ -1,0 +1,57 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+    font-family: 'Roboto Semibold';
+    src: url('/static/RobotoSlab-SemiBold.ttf') format('truetype');
+}
+@font-face {
+    font-family: 'Roboto Light';
+    src: url('/static/RobotoSlab-Light.ttf') format('truetype');
+}
+@font-face {
+    font-family: 'Roboto Medium';
+    src: url('/static/RobotoSlab-Medium.ttf') format('truetype');
+}
+@font-face {
+    font-family: 'Roboto Regular';
+    src: url('/static/RobotoSlab-Regular.ttf') format('truetype');
+}
+@font-face {
+    font-family: 'Roboto Bold';
+    src: url('/static/RobotoSlab-Bold.ttf') format('truetype');
+}
+@font-face {
+    font-family: 'Roboto EBold';
+    src: url('/static/RobotoSlab-ExtraBold.ttf') format('truetype');
+}
+.font-roboto-semibold{
+    font-family: 'Roboto Semibold';
+}
+.font-roboto-medium{
+    font-family: 'Roboto Medium';
+}
+.font-roboto-regular{
+    font-family: 'Roboto Regular';
+}
+.font-roboto-bold{
+    font-family: 'Roboto Bold';
+}
+.font-roboto-ebold{
+    font-family: 'Roboto EBold';
+}
+.enderecos-gerenciar h1{
+    font-family: 'Roboto Semibold';
+    font-size: 25px;
+    color: black;
+}
+.bloco-endereco{
+    display: flex;
+    flex-direction: column;
+}
+.bloco-endereco input{
+    width: 60%;
+    height: 2.5rem;
+    border: 1px solid #;
+}

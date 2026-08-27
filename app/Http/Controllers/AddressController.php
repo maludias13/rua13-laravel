@@ -2,43 +2,77 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Address;
 use Illuminate\Http\Request;
 
 class AddressController extends Controller
 {
     public function index(Request $request)
     {
-        $user = $request->user();
-        $user->load('addresses');
+        $addresses = $request->user()->addresses;
 
-        $addressesJson = $user->addresses->map(fn ($a) => [
-            'cep' => $a->cep,
-            'street' => $a->street,
-            'number' => $a->number,
-            'neighborhood' => $a->neighborhood,
-            'city' => $a->city,
-            'state' => $a->state,
-            'complement' => $a->complement,
-        ])->values()->toJson();
-
-        return view('addresses.index', [
-            'user' => $user,
-            'addressesJson' => $addressesJson,
-        ]);
+        return view('addresses.index', ['addresses' => $addresses]);
     }
 
-    public function update(Request $request)
+    public function create()
     {
-        $user = $request->user();
+        return view('addresses.create');
+    }
 
-        $user->addresses()->delete();
+    public function store(Request $request)
+    {
+        $request->validate($this->rules());
 
-        foreach ($request->input('addresses', []) as $endereco) {
-            if (! empty($endereco['cep'])) {
-                $user->addresses()->create($endereco);
-            }
+        $request->user()->addresses()->create($request->all());
+
+        return redirect()->route('addresses.index')->with('status', 'Endereço adicionado com sucesso!');
+    }
+
+    public function edit(Address $address)
+    {
+        $this->autorizar($address);
+
+        return view('addresses.edit', ['address' => $address]);
+    }
+
+    public function update(Request $request, Address $address)
+    {
+        $this->autorizar($address);
+
+        $request->validate($this->rules());
+
+        $address->update($request->all());
+
+        return redirect()->route('addresses.index')->with('status', 'Endereço atualizado com sucesso!');
+    }
+
+    public function destroy(Address $address)
+    {
+        $this->autorizar($address);
+
+        $address->delete();
+
+        return redirect()->route('addresses.index')->with('status', 'Endereço removido com sucesso!');
+    }
+
+    private function autorizar(Address $address)
+    {
+        if ($address->user_id !== auth()->id()) {
+            abort(403, 'Você não tem permissão para gerenciar este endereço.');
         }
+    }
 
-        return redirect()->route('profile.perfil')->with('status', 'Endereços atualizados com sucesso!');
+    private function rules(): array
+    {
+        return [
+            'label' => 'nullable|string|max:255',
+            'cep' => 'required|string|max:9',
+            'street' => 'nullable|string|max:255',
+            'number' => 'nullable|string|max:20',
+            'neighborhood' => 'nullable|string|max:255',
+            'city' => 'nullable|string|max:255',
+            'state' => 'nullable|string|max:2',
+            'complement' => 'nullable|string|max:255',
+        ];
     }
 }
