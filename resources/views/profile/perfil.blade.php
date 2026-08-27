@@ -11,7 +11,7 @@
     <div class="perfil-container">
         <div class="meu-perfil">
              @if ($user->photo)
-                <img src="{{ asset('storage/profile-photos/' . $user->photo) }}" alt="Foto atual" width="80" class="mt-2 mb-2 rounded-full">
+                <img class="foto-atual" src="{{ asset('storage/profile-photos/' . $user->photo) }}" alt="Foto atual" width="80" class="mt-2 mb-2 rounded-full">
             @endif
             <h1>Meu Perfil</h1>  
         </div>
@@ -44,6 +44,7 @@
         <div class="enderecos-perfil">
             <div class="titulo-endereco">
                  <h3>Endereços</h3>
+                 <a href="#"><button>Gerenciar</button></a>
             </div>
             <div class="ctd-endereco">
                 @forelse ($user->addresses as $address)

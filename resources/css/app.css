@@ -702,7 +702,11 @@ html, body {
 .tabela-vendas th:nth-child(4) { width: 16%; }
 .tabela-vendas th:nth-child(5) { width: 10%; }
 
-
+.foto-atual{
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+}
 .perfil-container{
     width: 80%;
     height: 80%;
@@ -717,6 +721,7 @@ html, body {
     font-size: 20px;
     gap: 5px;
 }
+
 .topo-dadosp{
     display: flex;
     align-items: center;

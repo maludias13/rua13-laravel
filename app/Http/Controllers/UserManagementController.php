@@ -17,6 +17,7 @@ class UserManagementController extends Controller
         $search = $request->query('search');
 
         $users = User::query()
+            ->where('is_admin', false)
             ->when($search, function ($query) use ($search) {
                 $query->where(function ($q) use ($search) {
                     $q->where('name', 'like', "%{$search}%")
@@ -56,9 +57,15 @@ class UserManagementController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
+    public function edit(User $user)
     {
-        //
+        if (! auth()->user()->is_admin) {
+            abort(403, 'Apenas administradores podem acessar esta página.');
+        }
+
+        $user->load('addresses');
+
+        return view('usuarios.edit', ['user' => $user]);
     }
 
     /**
@@ -66,7 +73,30 @@ class UserManagementController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+            if (! auth()->user()->is_admin) {
+        abort(403, 'Apenas administradores podem acessar esta página.');
+    }
+
+        $request->validate([
+            'name' => 'required|string|max:255',
+            'email' => 'required|email|max:255|unique:users,email,' . $user->id,
+            'cpf' => 'nullable|string|max:14',
+            'phone' => 'nullable|string|max:20',
+            'birth_date' => 'nullable|date',
+            
+        ]);
+
+        $user->update($request->only(['name', 'email', 'cpf', 'phone', 'birth_date']));
+
+            $user->addresses()->delete();
+
+        foreach ($request->input('addresses', []) as $endereco) {
+            if (! empty($endereco['cep'])) {
+                $user->addresses()->create($endereco);
+            }
+        }
+
+        return redirect()->route('usuarios.index')->with('status', 'Usuário atualizado com sucesso!');
     }
 
     /**
