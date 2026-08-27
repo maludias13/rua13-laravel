@@ -8,7 +8,12 @@ use App\Http\Controllers\ProductManagementController;
 use App\Http\Controllers\SaleController;
 use App\Http\Controllers\AdminEmailController;
 use App\Http\Controllers\UserManagementController;
+use App\Http\Controllers\AddressController;
 
+Route::middleware('auth')->group(function () {
+    Route::get('/enderecos', [AddressController::class, 'index'])->name('addresses.index');
+    Route::post('/enderecos', [AddressController::class, 'update'])->name('addresses.update');
+});
 Route::middleware('auth')->group(function () {
     Route::resource('usuarios', UserManagementController::class)->parameters(['usuarios.index' => 'user']);
 });
