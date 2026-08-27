@@ -17,8 +17,45 @@
         <label for="">Tipo de endereço</label>
         <input type="text" name="" id="" placeholder="Casa">
         <label for="">CEP</label>
-        <input type="text" placeholder="Digite seu CEP">
-        
+        <input type="text" name="cep" x-model="cep" @blur="buscarCep" value="{{ old('cep') }}">
+        @error('cep')
+            <span class="erro">{{ $message }}</span>
+        @enderror
+
+        <label>Rua</label>
+        <input type="text" name="street" x-model="street" value="{{ old('street') }}">
+        @error('street')
+            <span class="erro">{{ $message }}</span>
+        @enderror
+
+        <label>Número</label>
+        <input type="text" name="number" value="{{ old('number') }}">
+        @error('number')
+            <span class="erro">{{ $message }}</span>
+        @enderror
+
+        <label>Bairro</label>
+        <input type="text" name="neighborhood" x-model="neighborhood" value="{{ old('neighborhood') }}">
+        @error('neighborhood')
+            <span class="erro">{{ $message }}</span>
+        @enderror
+        <label>Cidade</label>
+        <input type="text" name="city" x-model="city" value="{{ old('city') }}">
+        @error('city')
+            <span class="erro">{{ $message }}</span>
+        @enderror
+
+        <label>Estado</label>
+        <input type="text" name="state" x-model="state" value="{{ old('state') }}">
+        @error('state')
+            <span class="erro">{{ $message }}</span>
+        @enderror
+
+        <label>Complemento</label>
+        <input type="text" name="complement" value="{{ old('complement') }}">
+        @error('complement')
+            <span class="erro">{{ $message }}</span>
+         @enderror
     </form>
 </body>
 </html>
