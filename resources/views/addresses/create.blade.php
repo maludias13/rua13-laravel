@@ -6,7 +6,7 @@
     <title>Document</title>
 </head>
 <body>
-    =<div class="topo-creatend">
+    <div class="topo-creatend">
         <div class="titulo-createend">
             <h2>Adicionar endereço</h2>
         </div>
@@ -56,6 +56,15 @@
         @error('complement')
             <span class="erro">{{ $message }}</span>
          @enderror
+        <label>
+        <input type="checkbox" name="is_default" value="1">
+            Marcar como endereço padrão
+        </label>
+
+        <div class="botoes-endereco">
+            <a href="{{ route('profile.perfil') }}"><button type="button">Cancelar</button></a>
+            <button type="submit">Salvar</button>
+        </div>
     </form>
 </body>
 </html>
