@@ -76,8 +76,10 @@
                         <span>{{ format_price($subtotal) }}</span>
                     </div>
 
-                    <a href="#"><button type="button" class="btn-finalizar">FINALIZAR COMPRA</button></a>
-                    <p class="pagamento-seguro">🔒 Pagamento seguro</p>
+                   <form method="POST" action="{{ route('purchase.store') }}">
+                        @csrf
+                        <button type="submit" class="btn-finalizar">FINALIZAR COMPRA</button>
+                    </form>
                 </div>
             @endif
         </div>
