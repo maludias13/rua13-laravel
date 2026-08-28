@@ -83,6 +83,23 @@
                 </div>
             @endif
         </div>
+        <div class="selos-confianca">
+            <div class="selo">
+                <span>🚚</span>
+                <p>FRETE GRÁTIS</p>
+                <small>Acima de R$199</small>
+            </div>
+            <div class="selo">
+                <span>🔄</span>
+                <p>TROCA FÁCIL</p>
+                <small>Até 7 dias</small>
+            </div>
+            <div class="selo">
+                <span>🔒</span>
+                <p>PAGAMENTO SEGURO</p>
+                <small>Seus dados protegidos</small>
+            </div>
+        </div>
     </div>
 </body>
 </html>
