@@ -11,7 +11,11 @@ use App\Http\Controllers\UserManagementController;
 use App\Http\Controllers\AddressController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\PurchaseController;
+use App\Http\Controllers\PurchaseHistoryController;
 
+Route::middleware('auth')->group(function () {
+    Route::get('/minhas-compras', [PurchaseHistoryController::class, 'index'])->name('purchases.index');
+});
 Route::middleware('auth')->group(function () {
     Route::post('/finalizar-compra', [PurchaseController::class, 'store'])->name('purchase.store');
     Route::get('/compra-concluida', [PurchaseController::class, 'success'])->name('purchase.success');
