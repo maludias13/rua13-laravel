@@ -38,6 +38,31 @@
             <button type="submit">Salvar</button>
         </form>
 
+        <h3>Endereços de {{ $user->name }}</h3>
+
+        @forelse ($user->addresses as $address)
+            <div class="card-endereco {{ $address->is_default ? 'padrao' : '' }}">
+                @if ($address->is_default)
+                    <span class="tag-padrao">Padrão</span>
+                @endif
+
+                <p class="label-endereco">{{ $address->label ?? 'Endereço' }}</p>
+                <p>{{ $address->street }}, {{ $address->number }}</p>
+                <p>{{ $address->neighborhood }} - {{ $address->city }}, {{ $address->state }}</p>
+                <p>CEP: {{ $address->cep }}</p>
+
+                <div class="acoes-endereco">
+                    <a href="{{ route('addresses.edit', $address->id) }}"><button type="button">Editar</button></a>
+                    <form method="POST" action="{{ route('addresses.destroy', $address->id) }}" style="display: inline;">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit" onclick="return confirm('Tem certeza que deseja excluir este endereço?')">Excluir</button>
+                    </form>
+                </div>
+            </div>
+        @empty
+            <p>Nenhum endereço cadastrado.</p>
+        @endforelse
 
     </div>
 </body>
