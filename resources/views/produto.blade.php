@@ -30,27 +30,39 @@
                 @endfor
                 <span>{{ $product->reviews_count }} reviews</span>
             </div>
-            <div class="tamanho-pagproduto">
-                <h3>Tamanho</h3>
-                    <div class="lista-tam">
-                    @foreach($product->sizes as $size)
-                    <button type="button">{{$size->name}}</button>
-                    @endforeach
-                    </div>
+            <form method="POST" action="{{ route('cart.store', $product->id) }}" x-data="{ tamanhoSelecionado: null, quantidade: 1 }">
+                @csrf
 
-            </div>
+                <input type="hidden" name="size_id" x-model="tamanhoSelecionado">
+                <input type="hidden" name="quantity" x-model="quantidade">
+
+                <div class="tamanho-pagproduto">
+                    <h3>Tamanho</h3>
+                    <div class="lista-tam">
+                        @foreach ($product->sizes as $size)
+                            <button
+                                type="button"
+                                :class="{ 'selecionado': tamanhoSelecionado == {{ $size->id }} }"
+                                @click="tamanhoSelecionado = {{ $size->id }}; alert('Tamanho selecionado: ' + tamanhoSelecionado)"
+                            >{{ $size->name }}</button>
+                        @endforeach
+                    </div>
+                </div>
+
                 <div class="quantidade">
                     <h3>Quantidade</h3>
                     <div class="botoesqtd">
-                    <button>-</button>
-                    <p>1</p>
-                    <button>+</button>
+                        <button type="button" @click="quantidade = Math.max(1, quantidade - 1)">-</button>
+                        <p x-text="quantidade"></p>
+                        <button type="button" @click="quantidade++">+</button>
                     </div>
                 </div>
+
                 <div class="comprar-prod">
-                    <button class="adquirir" type="button">ADQUIRIR</button>
-                    <button  type="button" class="fav"><img src="{{ asset('media/Heart.svg')}}" alt="favoritos"></button>
+                    <button class="adquirir" type="submit">ADQUIRIR</button>
+                    <button type="button" class="fav"><img src="{{ asset('media/Heart.svg') }}" alt="favoritos"></button>
                 </div>
+            </form>
                 <div class="descricaoprod">
                     <h3>Descrição</h3>
                     <p>{{$product->description}}</p>

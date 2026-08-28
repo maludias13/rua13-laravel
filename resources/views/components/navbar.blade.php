@@ -14,6 +14,6 @@
         <a href="{{ route('profile.perfil') }}">
             <img src="{{ asset($variant === 'preta' ? 'media/peoplebranca.svg' : 'media/peopleblack.svg') }}" alt="pessoa">
         </a>        
-        <img src="{{ asset($variant === 'preta' ? 'media/CartCheckbranca.svg' : 'media/CartCheckblack.svg') }}" alt="carrinho">
+        <a href="{{ route('cart.index') }}"><img src="{{ asset($variant === 'preta' ? 'media/CartCheckbranca.svg' : 'media/CartCheckblack.svg') }}" alt="carrinho"></a>
     </div>
 </header>
