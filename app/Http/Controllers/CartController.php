@@ -10,27 +10,36 @@ class CartController extends Controller
 {
     public function index()
     {
-        $cartItems = auth()->user()->cartItems()->with('product')->get();
+        $cartItems = auth()->user()->cartItems()->with(['product', 'size'])->get();
 
-        $total = $cartItems->sum(fn ($item) => $item->product->price * $item->quantity);
+        $subtotal = $cartItems->sum(fn ($item) => $item->product->price * $item->quantity);
+
+        $enderecoPadrao = auth()->user()->addresses()->where('is_default', true)->first()
+            ?? auth()->user()->addresses()->first();
 
         return view('cart.index', [
             'cartItems' => $cartItems,
-            'total' => $total,
+            'subtotal' => $subtotal,
+            'enderecoPadrao' => $enderecoPadrao,
         ]);
     }
 
     public function store(Request $request, Product $product)
     {
         $quantity = $request->input('quantity', 1);
+        $sizeId = $request->input('size_id');
 
-        $cartItem = auth()->user()->cartItems()->where('product_id', $product->id)->first();
+        $cartItem = auth()->user()->cartItems()
+            ->where('product_id', $product->id)
+            ->where('size_id', $sizeId)
+            ->first();
 
         if ($cartItem) {
             $cartItem->increment('quantity', $quantity);
         } else {
             auth()->user()->cartItems()->create([
                 'product_id' => $product->id,
+                'size_id' => $sizeId,
                 'quantity' => $quantity,
             ]);
         }
