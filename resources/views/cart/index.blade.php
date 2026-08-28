@@ -53,6 +53,36 @@
                     <p>Seu carrinho está vazio.</p>
                 @endforelse
             </div>
+                        @if ($cartItems->isNotEmpty())
+                <div class="painel-resumo">
+                    <p class="label-resumo">NOME DO COMPRADOR</p>
+                    <p>{{ auth()->user()->name }}</p>
+
+                    <p class="label-resumo">📍 ENDEREÇO</p>
+                    @if ($enderecoPadrao)
+                        <p>{{ $enderecoPadrao->street }}, {{ $enderecoPadrao->number }} - {{ $enderecoPadrao->city }}/{{ $enderecoPadrao->state }}</p>
+                    @else
+                        <p>Nenhum endereço cadastrado</p>
+                    @endif
+
+                    <div class="linha-resumo">
+                        <span>SUBTOTAL</span>
+                        <span>{{ format_price($subtotal) }}</span>
+                    </div>
+                    <div class="linha-resumo">
+                        <span>FRETE</span>
+                        <span>{{ $subtotal >= 199 ? 'GRÁTIS' : 'A calcular' }}</span>
+                    </div>
+                    <div class="linha-resumo total">
+                        <span>TOTAL</span>
+                        <span>{{ format_price($subtotal) }}</span>
+                    </div>
+
+                    <a href="#"><button type="button" class="btn-finalizar">FINALIZAR COMPRA</button></a>
+                    <p class="pagamento-seguro">🔒 Pagamento seguro</p>
+                </div>
+            @endif
+        </div>
     </div>
 </body>
 </html>
