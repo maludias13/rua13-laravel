@@ -10,7 +10,12 @@ use App\Http\Controllers\AdminEmailController;
 use App\Http\Controllers\UserManagementController;
 use App\Http\Controllers\AddressController;
 use App\Http\Controllers\CartController;
+use App\Http\Controllers\PurchaseController;
 
+Route::middleware('auth')->group(function () {
+    Route::post('/finalizar-compra', [PurchaseController::class, 'store'])->name('purchase.store');
+    Route::get('/compra-concluida', [PurchaseController::class, 'success'])->name('purchase.success');
+});
 Route::middleware('auth')->group(function () {
     Route::get('/carrinho', [CartController::class, 'index'])->name('cart.index');
     Route::post('/carrinho/adicionar/{product}', [CartController::class, 'store'])->name('cart.store');
