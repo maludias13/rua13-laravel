@@ -9,7 +9,14 @@ use App\Http\Controllers\SaleController;
 use App\Http\Controllers\AdminEmailController;
 use App\Http\Controllers\UserManagementController;
 use App\Http\Controllers\AddressController;
+use App\Http\Controllers\CartController;
 
+Route::middleware('auth')->group(function () {
+    Route::get('/carrinho', [CartController::class, 'index'])->name('cart.index');
+    Route::post('/carrinho/adicionar/{product}', [CartController::class, 'store'])->name('cart.store');
+    Route::patch('/carrinho/{cartItem}', [CartController::class, 'update'])->name('cart.update');
+    Route::delete('/carrinho/{cartItem}', [CartController::class, 'destroy'])->name('cart.destroy');
+});
 Route::middleware('auth')->group(function () {
     Route::get('/enderecos', [AddressController::class, 'index'])->name('addresses.index');
     Route::get('/enderecos/criar', [AddressController::class, 'create'])->name('addresses.create');
