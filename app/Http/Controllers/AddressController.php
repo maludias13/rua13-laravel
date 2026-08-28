@@ -30,6 +30,9 @@ class AddressController extends Controller
 
     public function edit(Address $address)
     {
+        if (! auth()->user()->is_admin) {
+        abort(403, 'Apenas administradores podem acessar esta página.');
+        }
         $this->autorizar($address);
 
         return view('addresses.edit', ['address' => $address]);
@@ -37,6 +40,9 @@ class AddressController extends Controller
 
     public function update(Request $request, Address $address)
     {
+        if (! auth()->user()->is_admin) {
+        abort(403, 'Apenas administradores podem acessar esta página.');
+        }
         $this->autorizar($address);
 
         $request->validate($this->rules());
@@ -48,6 +54,9 @@ class AddressController extends Controller
 
     public function destroy(Address $address)
     {
+        if (! auth()->user()->is_admin) {
+        abort(403, 'Apenas administradores podem acessar esta página.');
+        }
         $this->autorizar($address);
 
         $address->delete();
