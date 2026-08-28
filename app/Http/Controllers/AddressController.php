@@ -11,7 +11,7 @@ class AddressController extends Controller
     {
         $addresses = $request->user()->addresses;
 
-        return view('addresses.index', ['addresses' => $addresses]);
+        return view('profile.perfil', ['addresses' => $addresses]);
     }
 
     public function create()
@@ -25,7 +25,7 @@ class AddressController extends Controller
 
         $request->user()->addresses()->create($request->all());
 
-        return redirect()->route('addresses.index')->with('status', 'Endereço adicionado com sucesso!');
+        return redirect()->route('profile.perfil')->with('status', 'Endereço adicionado com sucesso!');
     }
 
     public function edit(Address $address)
@@ -43,7 +43,7 @@ class AddressController extends Controller
 
         $address->update($request->all());
 
-        return redirect()->route('addresses.index')->with('status', 'Endereço atualizado com sucesso!');
+        return redirect()->route('profile.perfil')->with('status', 'Endereço atualizado com sucesso!');
     }
 
     public function destroy(Address $address)
@@ -52,7 +52,7 @@ class AddressController extends Controller
 
         $address->delete();
 
-        return redirect()->route('addresses.index')->with('status', 'Endereço removido com sucesso!');
+        return redirect()->route('profile.perfil')->with('status', 'Endereço removido com sucesso!');
     }
 
     private function autorizar(Address $address)

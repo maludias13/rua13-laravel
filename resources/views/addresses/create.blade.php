@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    @vite(['resources/css/addresses.css', 'resources/js/app.js'])
 </head>
 <body>
     <div class="topo-creatend">
@@ -12,15 +13,15 @@
         </div>
         <img src="" alt="">
     </div>
-    <form action="{{ route('addresses.store')}}" method="POST">
+    <form action="{{ route('addresses.store')}}" method="POST" x-data="cepForm()" autocomplete="off">
         @csrf
         <label for="">Tipo de endereço</label>
-        <input type="text" name="" id="" placeholder="Casa">
-        <label for="">CEP</label>
-        <input type="text" name="cep" x-model="cep" @blur="buscarCep" value="{{ old('cep') }}">
-        @error('cep')
-            <span class="erro">{{ $message }}</span>
-        @enderror
+        <input type="text" name="label" id="label" placeholder="Casa">
+        <label>CEP</label>
+        <div style="display: flex; gap: 8px;">
+            <input type="text" name="cep" x-model="cep" value="{{ old('cep') }}">
+            <button type="button" @click="buscarCep">Buscar</button>
+        </div>
 
         <label>Rua</label>
         <input type="text" name="street" x-model="street" value="{{ old('street') }}">
@@ -66,5 +67,38 @@
             <button type="submit">Salvar</button>
         </div>
     </form>
+    <script>
+        function cepForm() {
+            return {
+                cep: '',
+                street: '',
+                neighborhood: '',
+                city: '',
+                state: '',
+
+                async buscarCep() {
+    const cepLimpo = this.cep.replace(/\D/g, '');
+    console.log('CEP limpo:', cepLimpo);
+
+    if (cepLimpo.length !== 8) {
+        console.log('CEP não tem 8 dígitos, abortando');
+        return;
+    }
+
+    const response = await fetch(`/api/cep/${cepLimpo}`);
+    const data = await response.json();
+
+    console.log('Dados recebidos:', data);
+
+    if (!data.erro) {
+        this.street = data.logradouro;
+        this.neighborhood = data.bairro;
+        this.city = data.localidade;
+        this.state = data.uf;
+    }
+                },
+            };
+        }
+    </script>
 </body>
 </html>
