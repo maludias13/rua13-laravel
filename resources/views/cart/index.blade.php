@@ -23,8 +23,6 @@
             <div class="lista-itens">
                 @forelse ($cartItems as $item)
                     <div class="item-carrinho">
-                        <input type="checkbox" checked>
-
                         <img src="{{ asset('media/' . $item->product->photo) }}" alt="{{ $item->product->name }}" width="60">
 
                         <div class="info-item">
@@ -82,23 +80,6 @@
                     <p class="pagamento-seguro">🔒 Pagamento seguro</p>
                 </div>
             @endif
-        </div>
-        <div class="selos-confianca">
-            <div class="selo">
-                <span>🚚</span>
-                <p>FRETE GRÁTIS</p>
-                <small>Acima de R$199</small>
-            </div>
-            <div class="selo">
-                <span>🔄</span>
-                <p>TROCA FÁCIL</p>
-                <small>Até 7 dias</small>
-            </div>
-            <div class="selo">
-                <span>🔒</span>
-                <p>PAGAMENTO SEGURO</p>
-                <small>Seus dados protegidos</small>
-            </div>
         </div>
     </div>
 </body>
