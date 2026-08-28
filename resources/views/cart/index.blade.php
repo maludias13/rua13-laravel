@@ -19,9 +19,40 @@
                     <p class="mensagem-sucesso">{{ session('status') }}</p>
                 @endif
         </div>
-        <div class="lista-cart">
-            
-        </div>
+        <div class="carrinho-layout">
+            <div class="lista-itens">
+                @forelse ($cartItems as $item)
+                    <div class="item-carrinho">
+                        <input type="checkbox" checked>
+
+                        <img src="{{ asset('media/' . $item->product->photo) }}" alt="{{ $item->product->name }}" width="60">
+
+                        <div class="info-item">
+                            <p class="nome-item">{{ $item->product->name }}</p>
+                            <p class="tamanho-item">TAMANHO {{ $item->size->name ?? '-' }}</p>
+                            <p class="preco-item">{{ format_price($item->product->price) }}</p>
+
+                            <div class="controle-qtd">
+                                <form method="POST" action="{{ route('cart.update', $item->id) }}">
+                                    @csrf
+                                    @method('PATCH')
+                                    <button type="submit" name="quantity" value="{{ max(1, $item->quantity - 1) }}">-</button>
+                                    <span>{{ $item->quantity }}</span>
+                                    <button type="submit" name="quantity" value="{{ $item->quantity + 1 }}">+</button>
+                                </form>
+                            </div>
+                        </div>
+
+                        <form method="POST" action="{{ route('cart.destroy', $item->id) }}">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit">🗑</button>
+                        </form>
+                    </div>
+                @empty
+                    <p>Seu carrinho está vazio.</p>
+                @endforelse
+            </div>
     </div>
 </body>
 </html>
