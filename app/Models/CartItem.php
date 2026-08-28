@@ -21,4 +21,8 @@ class CartItem extends Model
     {
         return $this->belongsTo(Product::class);
     }
+    public function size(): BelongsTo
+    {
+        return $this->belongsTo(Size::class);
+    }
 }
