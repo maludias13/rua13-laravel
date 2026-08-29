@@ -61,6 +61,7 @@
                     <p class="label-resumo">NOME DO COMPRADOR</p>
                     <p>{{ auth()->user()->name }}</p>
 
+                    <div class="res-end">
                     <p class="label-resumo">📍 ENDEREÇO</p>
                     @if ($enderecoPadrao)
                         <p>{{ $enderecoPadrao->street }}, {{ $enderecoPadrao->number }} - {{ $enderecoPadrao->city }}/{{ $enderecoPadrao->state }}</p>
@@ -68,11 +69,12 @@
                         <p>Nenhum endereço cadastrado</p>
                     @endif
 
+                    </div>
                     <div class="linha-resumo">
                         <span>SUBTOTAL</span>
                         <span>{{ format_price($subtotal) }}</span>
                     </div>
-                    <div class="linha-resumo">
+                    <div class="linha-resumo-frete">
                         <span>FRETE</span>
                         <span>{{ $subtotal >= 199 ? 'GRÁTIS' : 'A calcular' }}</span>
                     </div>

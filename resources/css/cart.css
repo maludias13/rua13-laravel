@@ -43,8 +43,11 @@
 }
 .container-cart{
     width: 100%;
+    height: 100%;
     display: flex;
     color: black;
+    align-items: center;
+    justify-content: center;
 }
 .suabag{
     width: 100%;
@@ -57,6 +60,7 @@
 .carrinho-layout{
     width: 100%;
     display: flex;
+    justify-content: space-between;
 }
 .item-carrinho{
     display: flex;
@@ -68,5 +72,23 @@
 }
 .resumo{
     width: 100%;
+    background-color: #DFDFDF;
+    font-family: 'Roboto Regular';
+    padding: 1rem 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+.btn-finalizar{
+    width: 100%;
+    background-color: #121212;
+    color: white;
+    padding: 0.5rem;
+}
 
+.linha-resumo-frete{
+    border-bottom: 1px solid #121212;
+}
+.res-end{
+    border-bottom: 1px solid #121212;
 }
