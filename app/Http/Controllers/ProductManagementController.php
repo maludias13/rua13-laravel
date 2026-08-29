@@ -28,11 +28,29 @@ class ProductManagementController extends Controller
             })
             ->latest()
             ->paginate(5);
+            if (! auth()->user()->is_admin) {
+        abort(403, 'Apenas administradores podem acessar esta página.');
+    }
 
-        return view('produtos.index', [
-            'products' => $products,
-            'categories' => $categories,
-        ]);
+    $products = \App\Models\Product::latest()->paginate(10);
+
+    $meses = collect(range(11, 0))->map(fn ($i) => now()->subMonths($i));
+
+    $labelsGrafico = $meses->map(fn ($mes) => $mes->format('m/Y'));
+
+    $dadosGrafico = $meses->map(function ($mes) {
+        return \App\Models\Product::whereYear('created_at', $mes->year)
+            ->whereMonth('created_at', $mes->month)
+            ->count();
+    });
+
+    return view('produtos.index', [
+        'products' => $products,
+        'categories' => $categories,
+        'labelsGrafico' => $labelsGrafico,
+        'dadosGrafico' => $dadosGrafico,
+    ]);
+
     }
 
     /**
@@ -151,5 +169,26 @@ class ProductManagementController extends Controller
     $product->delete();
 
     return redirect()->route('produtos.index')->with('status', 'Produto excluído com sucesso!');
+}
+    public function grafico()
+{
+    if (! auth()->user()->is_admin) {
+        abort(403, 'Apenas administradores podem acessar esta página.');
+    }
+
+    $meses = collect(range(11, 0))->map(fn ($i) => now()->subMonths($i));
+
+    $labelsGrafico = $meses->map(fn ($mes) => $mes->format('m/Y'));
+
+    $dadosGrafico = $meses->map(function ($mes) {
+        return \App\Models\Product::whereYear('created_at', $mes->year)
+            ->whereMonth('created_at', $mes->month)
+            ->count();
+    });
+
+    return view('produtos.grafico', [
+        'labelsGrafico' => $labelsGrafico,
+        'dadosGrafico' => $dadosGrafico,
+    ]);
 }
 }

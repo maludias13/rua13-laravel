@@ -13,6 +13,7 @@ use App\Http\Controllers\CartController;
 use App\Http\Controllers\PurchaseController;
 use App\Http\Controllers\PurchaseHistoryController;
 
+Route::get('/produtos/grafico', [ProductManagementController::class, 'grafico'])->name('produtos.graficoprod');
 Route::middleware('auth')->group(function () {
     Route::get('/minhas-compras', [PurchaseHistoryController::class, 'index'])->name('purchases.index');
     Route::get('/minhas-compras/exportar', [PurchaseHistoryController::class, 'export'])->name('purchases.export');
