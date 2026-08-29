@@ -1,3 +1,4 @@
+    @vite(['resources/css/app.css', 'resources/js/app.js'])</head>
 <div class="adminsidebar">
     <img src="{{ asset('logo-rua13branca.png') }}" alt="logo">
     <h4>MENU</h4>
