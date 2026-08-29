@@ -12,6 +12,7 @@ class Sale extends Model
 
     protected $fillable = [
         'product_id',
+        'size_id',
         'buyer_id',
         'seller_id',
         'quantity',
