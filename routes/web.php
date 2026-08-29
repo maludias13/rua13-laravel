@@ -15,6 +15,7 @@ use App\Http\Controllers\PurchaseHistoryController;
 
 Route::middleware('auth')->group(function () {
     Route::get('/minhas-compras', [PurchaseHistoryController::class, 'index'])->name('purchases.index');
+    Route::get('/minhas-compras/exportar', [PurchaseHistoryController::class, 'export'])->name('purchases.export');
 });
 Route::middleware('auth')->group(function () {
     Route::post('/finalizar-compra', [PurchaseController::class, 'store'])->name('purchase.store');
