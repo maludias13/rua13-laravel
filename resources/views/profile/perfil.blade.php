@@ -53,19 +53,19 @@
             <p class="mensagem-sucesso">{{ session('status') }}</p>
         @endif
 
-        <h3>Endereços cadastrados</h3>
-
         @forelse ($user->addresses as $address)
             <div class="card-endereco {{ $address->is_default ? 'padrao' : '' }}">
                 @if ($address->is_default)
                     <span class="tag-padrao">Padrão</span>
                 @endif
 
-                <p class="label-endereco">{{ $address->label ?? 'Endereço' }}</p>
-                <p>{{ $address->street }}, {{ $address->number }}</p>
-                <p>{{ $address->neighborhood }} - {{ $address->city }}, {{ $address->state }}</p>
-                <p>CEP: {{ $address->cep }}</p>
+                <div class="dados-end">
+                    <p class="label-endereco">{{ $address->label ?? 'Endereço' }}</p>
+                    <p>{{ $address->street }}, {{ $address->number }}</p>
+                    <p>{{ $address->neighborhood }} - {{ $address->city }}, {{ $address->state }}</p>
+                    <p>CEP: {{ $address->cep }}</p>
 
+                </div>
                 <div class="acoes-endereco">
                     <a href="{{ route('addresses.edit', $address->id) }}"><button type="button">Editar</button></a>
                     <form method="POST" action="{{ route('addresses.destroy', $address->id) }}" style="display: inline;">
