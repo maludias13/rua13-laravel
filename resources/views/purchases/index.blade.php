@@ -4,16 +4,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Minhas Compras</title>
+    @vite(['resources/css/minhas-compras.css', 'resources/js/app.js'])</head>
+
 </head>
 <body>
     <div class="vendas-container">
-        <h1>Minhas Compras</h1>
+        <div class="titulo-vendas">
+            <h1>Minhas Compras</h1>
+        </div>
         <form method="GET" action="{{ route('purchases.index') }}" class="botoes-inputv">
             <input type="date" name="data_inicial" value="{{ request('data_inicial') }}">
             <input type="date" name="data_final" value="{{ request('data_final') }}">
-            <a href="{{ route('purchases.export', request()->query()) }}">Gerar PDF</a>
+            <a  href="{{ route('purchases.export', request()->query()) }}">Gerar PDF</a>
         </form>
-        <table class="tabela-vendas">
+        <div class="tabela-v">
             <table class="tabela-vendas">
                 <thead>
                     <tr>
@@ -21,7 +25,7 @@
                         <th>Data da compra</th>
                         <th>Valor</th>
                         <th>Ações</th>
-                    </tr>
+                    </tr> 
                 </thead>
                 <tbody>
                 @forelse ($purchases as $purchase)
@@ -51,7 +55,7 @@
                     </tr>
                 @endforelse
             </tbody>
-        </table>
+        </div>
         <div class="paginacao">
             {{ $purchases->appends(request()->query())->links() }}
         </div>

@@ -55,7 +55,7 @@
             </div>
 
         </div>
-        <div class="resumo">
+        <div class="resumo"> 
              @if ($cartItems->isNotEmpty())
                 <div class="painel-resumo">
                     <p class="label-resumo">NOME DO COMPRADOR</p>

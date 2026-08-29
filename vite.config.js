@@ -9,6 +9,7 @@ export default defineConfig({
                 'resources/css/createaddresses.css',
                 'resources/css/editaddresses.css',
                 'resources/css/cart.css',
+                'resources/css/minhas-compras.css',
                 'resources/js/app.js'],
             refresh: true,
         }),

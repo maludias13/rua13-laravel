@@ -299,10 +299,7 @@ html, body {
     padding: 0.25rem 0.5rem 0.25rem 0.5rem;
     border-radius: 5px;
 }
-.lista-tam button.selecionado {
-    background-color: #48217B;
-    color: white;
-}
+
 .quantidade h3{
     font-size: 25px;
 }

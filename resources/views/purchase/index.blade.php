@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Minhas Compras</title>
-</head>
+    @vite(['resources/css/minhas-compras.css', 'resources/js/app.js'])</head>
 <body>
     <div class="vendas-container">
         <h1>Minhas Compras</h1>
