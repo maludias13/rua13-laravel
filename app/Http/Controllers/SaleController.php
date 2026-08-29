@@ -57,4 +57,22 @@ class SaleController extends Controller
 
         return $pdf->download('relatorio-vendas.pdf');
     }
+    public function grafico()
+    {
+        $meses = collect(range(11, 0))->map(fn ($i) => now()->subMonths($i));
+
+        $labelsGrafico = $meses->map(fn ($mes) => $mes->format('m/Y'));
+
+        $dadosGrafico = $meses->map(function ($mes) {
+            return Sale::where('seller_id', auth()->id())
+                ->whereYear('created_at', $mes->year)
+                ->whereMonth('created_at', $mes->month)
+                ->count();
+        });
+
+        return view('vendas.grafico', [
+            'labelsGrafico' => $labelsGrafico,
+            'dadosGrafico' => $dadosGrafico,
+        ]);
+    }
 }
