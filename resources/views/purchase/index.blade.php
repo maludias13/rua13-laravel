@@ -18,12 +18,39 @@
                 <thead>
                     <tr>
                         <th>Produto</th>
-                        <th>Vendedor</th>
-                        <th>Data</th>
+                        <th>Data da compra</th>
                         <th>Valor</th>
                         <th>Ações</th>
                     </tr>
-            </thead>
+                </thead>
+                <tbody>
+                @forelse ($purchases as $purchase)
+                    <tr>
+                        <td class="nomevenda">
+                            @if ($purchase->product)
+                                <img src="{{ asset('media/' . $purchase->product->photo) }}" alt="{{ $purchase->product->name }}" width="40">
+                                <div>
+                                    <p>{{ $purchase->product->name }}</p>
+                                    <small>Tamanho: {{ $purchase->size->name ?? '-' }}</small>
+                                </div>
+                            @else
+                                Produto removido
+                            @endif
+                        </td>
+                        <td>{{ $purchase->created_at->format('d/m/Y') }} <small>{{ $purchase->created_at->format('H:i') }}</small></td>
+                        <td>{{ format_price($purchase->total_price) }}</td>
+                        <td>
+                            @if ($purchase->product)
+                                <a href="{{ route('produto.show', $purchase->product->id) }}">Ver Produto</a>
+                            @endif
+                        </td>
+                    </tr>
+                @empty
+                    <tr>
+                        <td colspan="4">Nenhuma compra encontrada para o período selecionado.</td>
+                    </tr>
+                @endforelse
+            </tbody>
         </table>
     </div>
 </body>
