@@ -100,7 +100,7 @@ html, body {
     font-family: 'Roboto Regular';
 
 }
-.bts-edit-dashboard a{
+.bts-edit-dashboard a, .topo-enderecos button{
     border: 1px solid #48217B;
     color: #48217B;
     font-family: 'Roboto Regular';
@@ -127,4 +127,23 @@ html, body {
 }
 .ctd-endereco{
     padding: 1rem 2rem;
+}
+.enderecos-container{
+    width: 100%;
+    border: 1px solid #737991;
+    border-radius: 10px;
+}
+.topo-enderecos{
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid #737991;
+    padding: 1rem 2rem;
+}
+.topo-enderecos h1{
+    font-family: 'Roboto Medium';
+    font-size: 20px;
+}
+.topo-enderecos p{
+    font-family: 'Roboto Light';
+
 }
