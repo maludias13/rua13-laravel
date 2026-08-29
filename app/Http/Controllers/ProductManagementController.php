@@ -186,7 +186,7 @@ class ProductManagementController extends Controller
             ->count();
     });
 
-    return view('produtos.grafico', [
+    return view('produtos.graficoprod', [
         'labelsGrafico' => $labelsGrafico,
         'dadosGrafico' => $dadosGrafico,
     ]);
