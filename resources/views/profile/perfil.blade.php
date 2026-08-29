@@ -54,11 +54,7 @@
         @endif
 
         @forelse ($user->addresses as $address)
-            <div class="card-endereco {{ $address->is_default ? 'padrao' : '' }}">
-                @if ($address->is_default)
-                    <span class="tag-padrao">Padrão</span>
-                @endif
-
+            <div class="card-endereco">
                 <div class="dados-end">
                     <p class="label-endereco">{{ $address->label ?? 'Endereço' }}</p>
                     <p>{{ $address->street }}, {{ $address->number }}</p>

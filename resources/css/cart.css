@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face { 
+    font-family: 'Roboto Semibold';
+    src: url('/static/RobotoSlab-SemiBold.ttf') format('truetype');
+}
+@font-face {
+    font-family: 'Roboto Light';
+    src: url('/static/RobotoSlab-Light.ttf') format('truetype');
+}
+@font-face {
+    font-family: 'Roboto Medium';
+    src: url('/static/RobotoSlab-Medium.ttf') format('truetype');
+}
+@font-face {
+    font-family: 'Roboto Regular';
+    src: url('/static/RobotoSlab-Regular.ttf') format('truetype');
+}
+@font-face {
+    font-family: 'Roboto Bold';
+    src: url('/static/RobotoSlab-Bold.ttf') format('truetype');
+}
+@font-face {
+    font-family: 'Roboto EBold';
+    src: url('/static/RobotoSlab-ExtraBold.ttf') format('truetype');
+}
+.font-roboto-semibold{
+    font-family: 'Roboto Semibold';
+}
+.font-roboto-medium{
+    font-family: 'Roboto Medium';
+}
+.font-roboto-regular{
+    font-family: 'Roboto Regular';
+}
+.font-roboto-bold{
+    font-family: 'Roboto Bold';
+}
+.font-roboto-ebold{
+    font-family: 'Roboto EBold';
+}
+.container-cart{
+    width: 100%;
+    display: flex;
+    color: black;
+}
+.suabag{
+    width: 100%;
+    font-family: 'Roboto Semibold';
+}
+.suabag h1{
+    font-family: 'Roboto EBold';
+    font-size: 40px;
+}
+.carrinho-layout{
+    width: 100%;
+    display: flex;
+}
+.item-carrinho{
+    display: flex;
+}
+.qtd-delete{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+.resumo{
+    width: 100%;
+
+}

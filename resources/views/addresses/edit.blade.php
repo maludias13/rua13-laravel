@@ -62,10 +62,7 @@
             <span class="erro">{{ $message }}</span>
         @enderror
 
-        <label>
-            <input type="checkbox" name="is_default" value="1" {{ $address->is_default ? 'checked' : '' }}>
-            Marcar como endereço padrão
-        </label>
+
 
         <div class="botoes-endereco">
             <a href="{{ route('profile.perfil') }}"><button type="button">Cancelar</button></a>

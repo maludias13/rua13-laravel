@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Carrinho - Rua 13</title>
+    @vite(['resources/css/app.css', 'resources/css/cart.css'])
 </head>
 <body>
     <x-navbar variant="branca"/>
@@ -29,7 +30,14 @@
                             <p class="nome-item">{{ $item->product->name }}</p>
                             <p class="tamanho-item">TAMANHO {{ $item->size->name ?? '-' }}</p>
                             <p class="preco-item">{{ format_price($item->product->price) }}</p>
-
+                        </div>
+                        <div class="qtd-delete">
+                            <form method="POST" action="{{ route('cart.destroy', $item->id) }}">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit">🗑</button>
+                            </form>
+                    
                             <div class="controle-qtd">
                                 <form method="POST" action="{{ route('cart.update', $item->id) }}">
                                     @csrf
@@ -40,18 +48,15 @@
                                 </form>
                             </div>
                         </div>
-
-                        <form method="POST" action="{{ route('cart.destroy', $item->id) }}">
-                            @csrf
-                            @method('DELETE')
-                            <button type="submit">🗑</button>
-                        </form>
                     </div>
                 @empty
                     <p>Seu carrinho está vazio.</p>
                 @endforelse
             </div>
-                        @if ($cartItems->isNotEmpty())
+
+        </div>
+        <div class="resumo">
+             @if ($cartItems->isNotEmpty())
                 <div class="painel-resumo">
                     <p class="label-resumo">NOME DO COMPRADOR</p>
                     <p>{{ auth()->user()->name }}</p>
@@ -82,7 +87,7 @@
                     </form>
                 </div>
             @endif
-        </div>
+           </div>
     </div>
 </body>
 </html>
