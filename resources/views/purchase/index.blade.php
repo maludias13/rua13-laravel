@@ -52,6 +52,9 @@
                 @endforelse
             </tbody>
         </table>
+        <div class="paginacao">
+            {{ $purchases->appends(request()->query())->links() }}
+        </div>
     </div>
 </body>
 </html>
