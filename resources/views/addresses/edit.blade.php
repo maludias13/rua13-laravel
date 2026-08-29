@@ -3,17 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    @vite(['resources/css/addresses.css', 'resources/js/app.js'])
+    @vite(['resources/css/editaddresses.css', 'resources/js/app.js'])
     <title>Editar Endereço - Rua 13</title>
 </head>
 <body>
-    <div class="topo-creatend">
-        <div class="titulo-createend">
-            <h2>Editar endereço</h2>
-        </div>
-    </div>
-
-    <form action="{{ route('addresses.update', $address->id) }}" method="POST" x-data="cepForm()" autocomplete="off">
+     <div class="edit-end-container">
+            <div class="topo-creatend">
+                <div class="titulo-createend">
+                    <h2>Editar endereço</h2>
+                </div>
+            </div>
+        <form action="{{ route('addresses.update', $address->id) }}" method="POST" x-data="cepForm()" autocomplete="off">
         @csrf
         @method('PUT')
 
@@ -72,6 +72,7 @@
             <button type="submit">Salvar</button>
         </div>
     </form>
+    </div>
 
     <script>
         function cepForm() {

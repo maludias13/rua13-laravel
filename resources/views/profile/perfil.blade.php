@@ -19,7 +19,7 @@
         @if (session('status') === 'profile-updated')
             <p class="mensagem-sucesso">Perfil atualizado com sucesso!</p>
         @endif
-
+  
         <div class="dados-perfil">
             <div class="topo-dadosp">
             <h3>Dados Pessoais</h3>

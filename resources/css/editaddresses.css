@@ -1,0 +1,87 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face { 
+    font-family: 'Roboto Semibold';
+    src: url('/static/RobotoSlab-SemiBold.ttf') format('truetype');
+}
+@font-face {
+    font-family: 'Roboto Light';
+    src: url('/static/RobotoSlab-Light.ttf') format('truetype');
+}
+@font-face {
+    font-family: 'Roboto Medium';
+    src: url('/static/RobotoSlab-Medium.ttf') format('truetype');
+}
+@font-face {
+    font-family: 'Roboto Regular';
+    src: url('/static/RobotoSlab-Regular.ttf') format('truetype');
+}
+@font-face {
+    font-family: 'Roboto Bold';
+    src: url('/static/RobotoSlab-Bold.ttf') format('truetype');
+}
+@font-face {
+    font-family: 'Roboto EBold';
+    src: url('/static/RobotoSlab-ExtraBold.ttf') format('truetype');
+}
+.font-roboto-semibold{
+    font-family: 'Roboto Semibold';
+}
+.font-roboto-medium{
+    font-family: 'Roboto Medium';
+}
+.font-roboto-regular{
+    font-family: 'Roboto Regular';
+}
+.font-roboto-bold{
+    font-family: 'Roboto Bold';
+}
+.font-roboto-ebold{
+    font-family: 'Roboto EBold';
+}
+body{
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100%;
+    background-color: #0E0F11;
+    color: white;
+}
+.titulo-createend{
+    font-family: 'Roboto Medium';
+    font-size: 30px;
+    padding: 0.5rem 3rem ;
+
+}
+.edit-end-container form{
+    display: flex;
+    flex-direction: column;
+    padding: 0 3rem ;
+    font-family: 'Roboto Regular';
+    gap: 3px;
+}
+.edit-end-container input{
+    width: 50%;
+    background-color: #1B1B1F;
+    color: #F5F5F5;
+    border-radius: 7px;
+}
+.edit-end-container button{
+    background-color: #121212;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 4px;
+    text-align: center;
+    border: 0.5px solid #F5F5F5;
+
+}
+.botoes-endereco button{
+    background-color: #48217B;
+    color: #F5F5F5;
+    padding: 5px 10px;
+    border-radius: 4px;
+    text-align: center;
+    border: none;
+}
