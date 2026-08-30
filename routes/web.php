@@ -14,9 +14,7 @@ use App\Http\Controllers\PurchaseController;
 use App\Http\Controllers\PurchaseHistoryController;
 use App\Http\Controllers\DashboardController;
 
-Route::middleware('auth')->group(function () {
-    Route::get('/admin/dashboard', [DashboardController::class, 'index'])->name('admin.dashboard');
-});
+Route::get('/dashboard', [DashboardController::class, 'index'])->middleware(['auth', 'verified'])->name('dashboard');
 Route::get('/vendas/grafico', [SaleController::class, 'grafico'])->name('vendas.grafico');
 Route::get('/produtos/grafico', [ProductManagementController::class, 'grafico'])->name('produtos.graficoprod');
 Route::middleware('auth')->group(function () {
@@ -52,10 +50,6 @@ Route::get('/produto/{product}', [ProductController::class, 'show'])->name('prod
 Route::get('/vendas', [SaleController::class, 'index'])->name('vendas.index');
 Route::get('/produtos/{product}/deletar', [ProductManagementController::class, 'confirmDelete'])->name('produtos.confirm-delete');
 Route::resource('produtos', ProductManagementController::class)->parameters(['produtos' => 'product']);
-
-Route::get('/dashboard', function () {
-    return view('dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'show'])->name('profile.perfil');

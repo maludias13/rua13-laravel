@@ -19,7 +19,7 @@ class DashboardController extends Controller
         $totalUsuarios = User::where('is_admin', false)->count();
         $totalArrecadado = Sale::sum('total_price');
 
-        return view('dashboard.admin', [
+        return view('dashboard', [
             'totalProdutos' => $totalProdutos,
             'totalVendas' => $totalVendas,
             'totalUsuarios' => $totalUsuarios,
