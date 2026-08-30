@@ -12,8 +12,11 @@ use App\Http\Controllers\AddressController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\PurchaseController;
 use App\Http\Controllers\PurchaseHistoryController;
+use App\Http\Controllers\DashboardController;
 
-
+Route::middleware('auth')->group(function () {
+    Route::get('/admin/dashboard', [DashboardController::class, 'index'])->name('admin.dashboard');
+});
 Route::get('/vendas/grafico', [SaleController::class, 'grafico'])->name('vendas.grafico');
 Route::get('/produtos/grafico', [ProductManagementController::class, 'grafico'])->name('produtos.graficoprod');
 Route::middleware('auth')->group(function () {
