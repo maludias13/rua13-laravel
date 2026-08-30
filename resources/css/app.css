@@ -958,3 +958,49 @@ html, body {
     font-size: 24px;
     cursor: pointer;
 }
+.cards-resumo {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    margin: 2rem 0;
+}
+
+.card-resumo {
+    background-color: #1B1B1F;
+    border-radius: 12px;
+    padding: 1.5rem;
+    text-align: center;
+    color: white;
+}
+
+.numero-card {
+    font-family: 'Roboto Semibold';
+    font-size: 32px;
+    color: #48217B;
+}
+
+.label-card {
+    font-family: 'Roboto Regular';
+    font-size: 13px;
+    color: #a1a1aa;
+    margin-top: 4px;
+}
+
+.atalhos-dashboard {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+.graficos-dashboard {
+    display: flex;
+    gap: 1.5rem;
+    margin-top: 1rem;
+}
+
+.grafico-container {
+    flex: 1;
+    background-color: #1B1B1F;
+    border-radius: 12px;
+    padding: 1.5rem;
+    color: white;
+}
