@@ -7,6 +7,8 @@
     <title>Gerenciamento de Usuarios</title>
 </head>
 <body class="v">
+        <div class="container">
+            <x-admin-sidebar />
     <div class="geren-prod-container">
     <div class="topo-g">
         <div class="texto-g">
@@ -73,5 +75,6 @@
     <div class="paginacao">
             {{ $users->links() }}  
     </div>
+</div>
 </body>
 </html>

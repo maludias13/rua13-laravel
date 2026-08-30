@@ -8,6 +8,8 @@
 
 </head>
 <body>
+    <div class="container">
+    <x-admin-sidebar />
     <div class="vendas-container">
         <div class="titulo-vendas">
             <h1>Minhas Compras</h1>
@@ -60,5 +62,6 @@
             {{ $purchases->appends(request()->query())->links() }}
         </div>
     </div>
+</div>
 </body>
 </html>

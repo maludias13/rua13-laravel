@@ -7,6 +7,8 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="v">
+        <div class="container">
+            <x-admin-sidebar />
         <div class="geren-prod-container">
             <div class="topo-g">
                 <div class="texto-g">
@@ -71,5 +73,6 @@
                     {{ $products->appends(request()->query())->links() }}
                 </div>
         </div>
+</div>
 </body>
 </html>

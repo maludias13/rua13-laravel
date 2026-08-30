@@ -15,6 +15,8 @@
             <p>Administrador</p>
         </div>
     </div>
+        <div class="container">
+            <x-admin-sidebar />
      <div class="container-email">
         <div class="titulo-email">
             <h1>Enviar E-mail</h1>
@@ -74,6 +76,7 @@
                 </div>
         </div>
      </div>
+</div>
            <script src="https://cdn.jsdelivr.net/npm/quill@2.0.2/dist/quill.js"></script>
     <script>
         function emailForm() {

@@ -7,6 +7,7 @@
     <title>Gráfico de Produtos - Rua 13</title>
 </head>
 <body>
+    <div class="container">
     <x-admin-sidebar />
 
     <div class="grafico-container">
@@ -15,7 +16,7 @@
 
         <canvas id="graficoProdutos"></canvas>
     </div>
-
+</div>
 
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script>

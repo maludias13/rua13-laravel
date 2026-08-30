@@ -7,8 +7,9 @@
     <title>Gráfico de Vendas - Rua 13</title>
 </head>
 <body>
-    <x-admin-sidebar />
-
+    
+    <div class="container">
+            <x-admin-sidebar />
     <div class="grafico-container">
         <h1>Suas Vendas</h1>
         <p>Últimos 12 meses</p>
@@ -31,5 +32,6 @@
             },
         });
     </script>
+    </div>
 </body>
 </html>

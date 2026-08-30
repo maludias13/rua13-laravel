@@ -7,13 +7,8 @@
     <title>Historico de Vendas</title>
 </head>
 <body class="v">
-    <div class="topo">
-        <button><img src="{{ asset('media/list.svg')}}" alt="filtro"></button>
-        <div class="admin">
-            <img src="{{ asset('media/peoplebranca.svg')}}" alt="pessoa">
-            <p>Administrador</p>
-        </div>
-    </div>
+        <div class="container">
+            <x-admin-sidebar />
     <div class="vendas-container">
         <div class="titulo-vendas">
         <h1>Historico de Vendas</h1>
@@ -69,9 +64,10 @@
                 @endforelse
             </tbody>
     </table>
+    </div>
     <div class="paginacao">
     {{ $sales->appends(request()->query())->links() }}
     </div>
-    </div>
+</div>
 </body>
 </html>
