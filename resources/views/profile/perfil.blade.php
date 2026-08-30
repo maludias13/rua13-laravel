@@ -26,7 +26,7 @@
                 <div class="bts-edit-dashboard">
                     <a href="{{ route('profile.edit') }}"><button type="button">Editar</button></a>
                     @if (auth()->user()->is_admin)
-                    <a href="{{ route('produtos.index') }}">
+                    <a href="{{ route('dashboard') }}">
                         <button type="button"> Dashboard</button>
                     </a>
                     @endif

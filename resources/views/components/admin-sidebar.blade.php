@@ -2,8 +2,8 @@
 <div class="adminsidebar">
     <img src="{{ asset('logo-rua13branca.png') }}" alt="logo">
     <h4>MENU</h4>
-    <h4>DASHBOARD</h4>
-    <h4>MEU PERFIL</h4>
+    <a href="{{ route('dashboard') }}"><h4>DASHBOARD</h4></a>
+    <a href="{{ route('profile.perfil') }}"><h4>MEU PERFIL</h4></a>
     <div class="telas">
         <h4>ADMINISTRAÇÃO</h4>
         <a href="{{ route('usuarios.index') }}">Gerenciamento de Usuários</a>
