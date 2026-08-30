@@ -7,8 +7,13 @@
     <title>Excluir Produto - Rua 13</title>
 </head>
 <body>
+    <div x-data="modalProduto()">
+    <button type="button" @click="abrir()">Editar</button>
 
-    <div class="pagina-formulario" style="text-align: center;">
+    <div x-show="aberto" class="modal-overlay">
+        <div class="modal-conteudo" @click.outside="fechar()">
+            <button type="button" @click="fechar()" class="fechar-modal">×</button>
+                <div class="pagina-formulario" style="text-align: center;">
         <h1>Excluir Produto</h1>
         <p>Tem certeza que deseja excluir o produto <strong>{{ $product->name }}</strong>? Esta ação não poderá ser desfeita.</p>
 
@@ -23,6 +28,10 @@
             </form>
         </div>
     </div>
+        </div>
+    </div>
+</div>
+
 
 </body>
 </html>

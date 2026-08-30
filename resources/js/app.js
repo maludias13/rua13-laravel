@@ -1,4 +1,4 @@
-
+import './modals';
 
 import Alpine from 'alpinejs';
 
