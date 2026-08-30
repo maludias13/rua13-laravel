@@ -850,3 +850,76 @@ html, body {
     width: 100%;
     height: 100%;
 }
+.pagina-formulario {
+    max-width: 600px;
+    margin: 3rem auto;
+    background-color: #1B1B1F;
+    border-radius: 12px;
+    padding: 2.5rem;
+    color: white;
+}
+
+.pagina-formulario h1 {
+    font-family: 'Roboto Semibold';
+    font-size: 24px;
+    margin-bottom: 2rem;
+}
+
+.pagina-formulario label {
+    display: block;
+    font-family: 'Roboto Medium';
+    font-size: 13px;
+    margin-top: 1rem;
+    margin-bottom: 6px;
+}
+
+.pagina-formulario input,
+.pagina-formulario select,
+.pagina-formulario textarea {
+    width: 100%;
+    background-color: #0B0B0D;
+    border: 1px solid #737991;
+    border-radius: 6px;
+    padding: 10px 12px;
+    color: white;
+    font-family: 'Roboto Regular';
+}
+
+.pagina-formulario textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.pagina-formulario .erro {
+    display: block;
+    color: #f87171;
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+.botoes-formulario {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 2rem;
+}
+
+.botoes-formulario button,
+.botoes-formulario a button {
+    padding: 10px 24px;
+    border-radius: 6px;
+    font-family: 'Roboto Medium';
+    cursor: pointer;
+}
+
+.botoes-formulario button[type="submit"] {
+    background-color: #48217B;
+    color: white;
+    border: none;
+}
+
+.botoes-formulario button[type="button"] {
+    background-color: transparent;
+    color: white;
+    border: 1px solid #737991;
+}

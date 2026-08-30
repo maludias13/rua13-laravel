@@ -15,10 +15,6 @@
                 <h1><img src="" alt="">Gerenciamento de Usuários</h1>
                 <p>Gerencie os usuários colaboradores da plataforma</p> 
         </div>
-        <div class="admin">
-            <img src="{{ asset('media/peoplebranca.svg')}}" alt="pessoa">
-            <p>Administrador</p>
-        </div>
 </div>
     <div class="busca-user">
         <form method="GET" action="{{ route('usuarios.index') }}">

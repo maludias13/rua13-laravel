@@ -15,10 +15,6 @@
                         <h1><img src="" alt="">Gerenciamento de Produtos</h1>
                         <p>Crie, edite ou exclua um produto da sua loja</p> 
                 </div>
-                <div class="admin">
-                    <img src="{{ asset('media/peoplebranca.svg')}}" alt="pessoa">
-                    <p>Administrador</p>
-                </div>
             </div> 
             <div class="busca-prod">
                 <form method="GET" action="{{ route('produtos.index') }}">
