@@ -43,7 +43,29 @@ class UserManagementController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        if (! auth()->user()->is_admin) {
+            abort(403, 'Apenas administradores podem acessar esta página.');
+        }
+
+        $request->validate([
+            'name' => 'required|string|max:255',
+            'email' => 'required|email|max:255|unique:users,email',
+            'password' => 'required|string|min:8',
+            'cpf' => 'nullable|string|max:14',
+            'phone' => 'nullable|string|max:20',
+            'birth_date' => 'nullable|date',
+        ]);
+
+        \App\Models\User::create([
+            'name' => $request->name,
+            'email' => $request->email,
+            'password' => \Illuminate\Support\Facades\Hash::make($request->password),
+            'cpf' => $request->cpf,
+            'phone' => $request->phone,
+            'birth_date' => $request->birth_date,
+        ]);
+
+        return redirect()->route('usuarios.index')->with('status', 'Usuário criado com sucesso!');
     }
 
     /**
