@@ -394,7 +394,7 @@ html, body {
     align-items: center;
     padding: 16px 48px;
     font-family: 'Roboto Medium';
-    background-color: #121212;
+    background-image: linear-gradient(to right, #0E0F11, #22242B, #25272F, #25272F, #2A2D36, #31343E, #2B2D36, #737991);
     color: #fff;
 }
 .navbar-nav {
