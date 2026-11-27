@@ -30,7 +30,8 @@
                 @endfor
                 <span>{{ $product->reviews_count }} reviews</span>
             </div>
-            <form method="POST" action="{{ route('cart.store', $product->id) }}" x-data="{ tamanhoSelecionado: null, quantidade: 1 }">
+            <div class="tam-qtd-sale">
+                            <form method="POST" action="{{ route('cart.store', $product->id) }}" x-data="{ tamanhoSelecionado: null, quantidade: 1 } " >
                 @csrf
 
                 <input type="hidden" name="size_id" x-model="tamanhoSelecionado">
@@ -63,6 +64,7 @@
                     <button type="button" class="fav"><img src="{{ asset('media/Heart.svg') }}" alt="favoritos"></button>
                 </div>
             </form>
+            </div>
                 <div class="descricaoprod">
                     <h3>Descrição</h3>
                     <p>{{$product->description}}</p>

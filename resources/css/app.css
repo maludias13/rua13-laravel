@@ -274,6 +274,11 @@ html, body {
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
+    gap: 1.25rem;
+}
+.tam-qtd-sale form{
+    display: flex;
+    flex-direction: column;
     gap: 1.5rem;
 }
 .peca-preco{
@@ -285,6 +290,11 @@ html, body {
 .avaliacao-pagproduto{
     display: flex;
     gap: 15px;
+}
+.tamanho-pagproduto, .quantidade{
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
 }
 .tamanho-pagproduto h3{
     font-size: 25px;
